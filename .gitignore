@@ -1,0 +1,16 @@
+.DS_Store
+*.iml
+.idea/
+.gradle/
+.cxx/
+build/
+local.properties
+*.apk
+*.aab
+
+# Chaves de assinatura e senhas: nunca sobem
+*.jks
+*.keystore
+*.p12
+keystore.properties
+.env*
