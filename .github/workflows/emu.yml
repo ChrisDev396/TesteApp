@@ -1,5 +1,9 @@
 name: Teste no emulador (temporario)
-on: push
+on:
+  push:
+    branches: [claude/teste-emulador]
+permissions:
+  contents: write
 jobs:
   emu:
     runs-on: ubuntu-latest
