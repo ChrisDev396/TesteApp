@@ -72,6 +72,7 @@ public class GravacaoService extends Service {
     private Size tamanho;
     private CameraDevice camera;
     private boolean abrindo;
+    private boolean reabriu;
     private CameraCaptureSession sessao;
     /** Descarta respostas de câmeras e sessões que já foram substituídas. */
     private int versaoCamera;
@@ -258,23 +259,36 @@ public class GravacaoService extends Service {
                                 ? CameraDevice.TEMPLATE_RECORD : CameraDevice.TEMPLATE_PREVIEW);
                         for (Surface s : destinos) pedido.addTarget(s);
                         nova.setRepeatingRequest(pedido.build(), null, principal);
+                        reabriu = false;
                         if (gravador != null && !gravadorIniciado) {
                             gravador.start();
                             gravadorIniciado = true;
                         }
                     } catch (CameraAccessException | RuntimeException e) {
-                        falhaCamera(e);
+                        falhaSessao(e);
                     }
                 }
 
                 @Override
                 public void onConfigureFailed(CameraCaptureSession falha) {
-                    if (versao == versaoSessao) falhaCamera(null);
+                    if (versao == versaoSessao) falhaSessao(null);
                 }
             }, principal);
         } catch (CameraAccessException | RuntimeException e) {
-            falhaCamera(e);
+            falhaSessao(e);
         }
+    }
+
+    /** Alguns aparelhos recusam trocar os destinos com a câmera aberta: reabre uma vez e segue gravando. */
+    private void falhaSessao(Exception e) {
+        if (reabriu) {
+            falhaCamera(e);
+            return;
+        }
+        Log.w(TAG, "Sessão recusada; reabrindo a câmera", e);
+        reabriu = true;
+        fecharCamera();
+        configurar();
     }
 
     private void abrirCamera() {
@@ -326,6 +340,7 @@ public class GravacaoService extends Service {
         boolean gravava = gravador != null;
         boolean salvou = gravava && encerrarArquivo();
         fecharCamera();
+        reabriu = false;
         texturaPrevia = null;
         previa = null;
         if (gravava) finalizar(salvou ? R.string.gravacao_interrompida : R.string.erro_gravar);
