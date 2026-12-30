@@ -421,10 +421,11 @@ public class GravacaoService extends Service {
 
     private void finalizar(int mensagem) {
         if (bloqueio.isHeld()) bloqueio.release();
-        configurar();
+        // Antes da câmera, que pode demorar a responder.
         stopForeground(true);
         avisar(mensagem);
         avisarEstado();
+        configurar();
         stopSelf();
     }
 
