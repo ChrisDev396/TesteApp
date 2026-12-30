@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">TesteApp</string>
-    <string name="mensagem">Olá, TesteApp!</string>
+    <string name="gravar">Gravar</string>
+    <string name="parar">Parar</string>
+    <string name="trocar_camera">Trocar câmera</string>
+    <string name="dica_pronto">Toque para gravar</string>
+    <string name="dica_gravando">Pode sair do app: a gravação continua</string>
+    <string name="dica_permissao">Toque no botão para permitir câmera e microfone</string>
+    <string name="permissao_negada">Permita câmera e microfone nas configurações do app</string>
+    <string name="canal_gravacao">Gravação</string>
+    <string name="canal_avisos">Vídeos salvos</string>
+    <string name="notificacao_gravando">Gravando vídeo</string>
+    <string name="notificacao_abrir">Toque para voltar ao app</string>
+    <string name="video_salvo">Vídeo salvo em Movies/TesteApp</string>
+    <string name="gravacao_interrompida">Gravação interrompida. O que foi gravado está em Movies/TesteApp</string>
+    <string name="erro_gravar">Não foi possível gravar o vídeo</string>
+    <string name="erro_camera">Câmera indisponível. Feche outros apps que a usam</string>
 </resources>
